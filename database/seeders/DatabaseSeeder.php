@@ -18,7 +18,7 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         // Buat role jika belum ada
-        $role = Role::firstOrCreate(['name' => 'super_admin']);
+        $role = Role::firstOrCreate(['name' => 'super_admin', 'name' => 'operator']);
 
         // Buat user admin
         $user = User::factory()->create([
@@ -29,5 +29,15 @@ class DatabaseSeeder extends Seeder
 
         // Tambahkan role ke user
         $user->assignRole('super_admin');
+
+        // Buat user admin
+        $operator = User::factory()->create([
+            'name' => 'Operator',
+            'email' => 'operator@example.com',
+            'password' => Hash::make('password'),
+        ]);
+
+        // Tambahkan role ke user
+        $operator->assignRole('operator');
     }
 }
