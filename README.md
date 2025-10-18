@@ -10,6 +10,7 @@ A Laravel-based project featuring Filament admin panel integration, built with m
 - **MySQL 8.0**
 - **Docker** (via Laravel Sail)
 - **Vite** for asset bundling
+- **Filament Shield 4.x** - handle `Policies` and `Permissions for your Filament Panels
 
 ## Features
 
@@ -33,6 +34,9 @@ A Laravel-based project featuring Filament admin panel integration, built with m
 
 1. **Clone & Install Dependencies**
    ```bash
+   # Set up Sail alias (optional but recommended)
+   alias sail='[ -f sail ] && sh sail || sh vendor/bin/sail'
+
    git clone <repository-url>
    cd base-project
    
@@ -48,17 +52,15 @@ A Laravel-based project featuring Filament admin panel integration, built with m
        composer install --ignore-platform-reqs
    
    # Then start Sail and run migrations
-   ./vendor/bin/sail up -d
-   ./vendor/bin/sail artisan key:generate
-   ./vendor/bin/sail artisan migrate
+   sail up -d
+   sail artisan key:generate
+   sail artisan migrate
    ```
 
 2. **Environment Setup**
    ```bash
    cp .env.example .env
-   ./vendor/bin/sail up -d
-   # Set up Sail alias (optional but recommended)
-   alias sail='[ -f sail ] && sh sail || sh vendor/bin/sail'
+   sail up -d
 
    # Generate app key and run migrations
    sail artisan key:generate
