@@ -22,6 +22,11 @@ class UsersTable
                 TextColumn::make('email')
                     ->label('Email address')
                     ->searchable(),
+                TextColumn::make('roles.name')
+                    ->badge()
+                    ->color('success')
+                    ->listWithLineBreaks()
+                    ->label('Roles'),
                 TextColumn::make('email_verified_at')
                     ->dateTime()
                     ->sortable(),

@@ -20,6 +20,9 @@ use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
+use Filament\Actions\Action;
+use App\Filament\Pages\Settings;
+use Illuminate\Support\Facades\Auth;
 
 class AdminPanelProvider extends PanelProvider
 {
@@ -33,10 +36,12 @@ class AdminPanelProvider extends PanelProvider
             ->colors([
                 'primary' => Color::Amber,
             ])
+            ->globalSearch(false)
             ->discoverResources(in: app_path('Filament/Admin/Resources'), for: 'App\Filament\Admin\Resources')
             ->discoverPages(in: app_path('Filament/Admin/Pages'), for: 'App\Filament\Admin\Pages')
             ->pages([
                 Dashboard::class,
+                Settings::class,
             ])
             ->discoverWidgets(in: app_path('Filament/Admin/Widgets'), for: 'App\Filament\Admin\Widgets')
             ->widgets([
@@ -59,6 +64,27 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->authMiddleware([
                 Authenticate::class,
-            ]);
+            ])
+            ->userMenuItems([
+                // Display user's name as a header (non-clickable item)
+                Action::make('profile')
+                    ->label(fn (): string => (Auth::user()?->name ?? 'User'))
+                    ->url('#')
+                    ->icon('heroicon-m-user')
+                    ->color('gray')
+                    ->extraAttributes(['class' => 'font-medium cursor-default']),
+                
+                // Settings option
+                Action::make('settings')
+                    ->label('Settings')
+                    ->url('/admin/settings')
+                    ->icon('heroicon-o-cog-6-tooth'),
+            ])
+            ->renderHook(
+                'panels::global-search.before',
+                fn (): \Illuminate\Contracts\View\View => view('filament.custom.header-menu', [
+                    'roles' => \App\Models\Role::all(),
+                ]),
+            );
     }
 }
