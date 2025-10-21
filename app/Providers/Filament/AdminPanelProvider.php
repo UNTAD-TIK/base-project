@@ -82,9 +82,19 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->renderHook(
                 'panels::global-search.before',
-                fn (): \Illuminate\Contracts\View\View => view('filament.custom.header-menu', [
-                    'roles' => \App\Models\Role::all(),
-                ]),
+                function (): ?\Illuminate\Contracts\View\View {
+                    $user = \Illuminate\Support\Facades\Auth::user();
+                    $roles = $user ? $user->roles()->get() : collect();
+                    if ($roles->count() <= 1) {
+                        return null;
+                    }
+                    $activeRoleId = session('active_role_id');
+                    $activeRole = $roles->firstWhere('id', $activeRoleId) ?? $roles->first();
+                    return view('filament.custom.header-menu', [
+                        'roles' => $roles,
+                        'activeRole' => $activeRole,
+                    ]);
+                },
             );
     }
 }

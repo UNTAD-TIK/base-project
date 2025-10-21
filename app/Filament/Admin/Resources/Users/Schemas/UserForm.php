@@ -24,10 +24,12 @@ class UserForm
                     ->password()
                     ->required(),
                 Select::make('roles')
-                    ->relationship('roles', 'name')
+                    ->options(\Spatie\Permission\Models\Role::whereNull('deleted_at')->pluck('name', 'id'))
                     ->multiple()
                     ->preload()
-                    ->searchable(),
+                    ->searchable()
+                    ->afterStateHydrated(fn ($state, $component, $record) => $component->state($record->getAllRoles()->pluck('id')->toArray()))
+                    ->afterStateUpdated(fn ($state, $record) => $record->roles()->sync($state ?? [])),
             ]);
     }
 }
