@@ -28,7 +28,9 @@ class UserForm
                     ->multiple()
                     ->preload()
                     ->searchable()
-                    ->afterStateHydrated(fn ($state, $component, $record) => $component->state($record->getAllRoles()->pluck('id')->toArray()))
+                    ->afterStateHydrated(fn ($state, $component, $record) => 
+                        $component->state($record?->getAllRoles()?->pluck('id')->toArray() ?? [])
+                    )
                     ->afterStateUpdated(fn ($state, $record) => $record->roles()->sync($state ?? [])),
             ]);
     }

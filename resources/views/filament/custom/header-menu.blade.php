@@ -33,18 +33,18 @@
                     <input type="hidden" name="role_id" value="{{ $role->id }}">
                     <x-filament::button
                         type="submit"
-                        style="width: 130px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem; padding: 1rem 1.5rem; border: 1px solid #d1d5db; background: {{ isset($activeRole) && $activeRole->id == $role->id ? '#f97316' : '#fff' }}; border-radius: 0.5rem; transition: background 0.2s, border 0.2s;"
+                        style="width: 130px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem; padding: 1rem 1.5rem; border: 1px solid #d1d5db; background: {{ isset($activeRole) && $activeRole->id == $role->id ? '#4f39f6' : '#fff' }}; border-radius: 0.5rem; transition: background 0.2s, border 0.2s;"
                         color="gray"
                         :outlined="true"
-                        onmousedown="this.style.background='#f97316';this.style.borderColor='#f97316';this.querySelector('span').style.color='#fff';this.querySelector('svg').style.color='#fff';"
-                        onmouseup="this.style.background='{{ isset($activeRole) && $activeRole->id == $role->id ? '#f97316' : '#fff' }}';this.style.borderColor='#d1d5db';this.querySelector('span').style.color='{{ isset($activeRole) && $activeRole->id == $role->id ? '#fff' : 'var(--primary-500, #f97316)' }}';this.querySelector('svg').style.color='{{ isset($activeRole) && $activeRole->id == $role->id ? '#fff' : 'var(--primary-500, #f97316)' }}';"
-                        onmouseleave="this.style.background='{{ isset($activeRole) && $activeRole->id == $role->id ? '#f97316' : '#fff' }}';this.style.borderColor='#d1d5db';this.querySelector('span').style.color='{{ isset($activeRole) && $activeRole->id == $role->id ? '#fff' : 'var(--primary-500, #f97316)' }}';this.querySelector('svg').style.color='{{ isset($activeRole) && $activeRole->id == $role->id ? '#fff' : 'var(--primary-500, #f97316)' }}';"
+                        onmousedown="this.style.background='#4f39f6';this.style.borderColor='#4f39f6';this.querySelector('span').style.color='#fff';this.querySelector('svg').style.color='#fff';"
+                        onmouseup="this.style.background='{{ isset($activeRole) && $activeRole->id == $role->id ? '#4f39f6' : '#fff' }}';this.style.borderColor='#d1d5db';this.querySelector('span').style.color='{{ isset($activeRole) && $activeRole->id == $role->id ? '#fff' : 'var(--primary-500, #4f39f6)' }}';this.querySelector('svg').style.color='{{ isset($activeRole) && $activeRole->id == $role->id ? '#fff' : 'var(--primary-500, #4f39f6)' }}';"
+                        onmouseleave="this.style.background='{{ isset($activeRole) && $activeRole->id == $role->id ? '#4f39f6' : '#fff' }}';this.style.borderColor='#d1d5db';this.querySelector('span').style.color='{{ isset($activeRole) && $activeRole->id == $role->id ? '#fff' : 'var(--primary-500, #4f39f6)' }}';this.querySelector('svg').style.color='{{ isset($activeRole) && $activeRole->id == $role->id ? '#fff' : 'var(--primary-500, #4f39f6)' }}';"
                     >
                         <x-filament::icon 
                             icon="heroicon-s-square-2-stack" 
-                            style="color: {{ isset($activeRole) && $activeRole->id == $role->id ? '#fff' : 'var(--primary-500, #f97316)' }}; width: 2rem; height: 2rem; display: block; margin: 0 auto;" 
+                            style="color: {{ isset($activeRole) && $activeRole->id == $role->id ? '#fff' : 'var(--primary-500, #4f39f6)' }}; width: 2rem; height: 2rem; display: block; margin: 0 auto;" 
                         />
-                        <span style="margin-top: 0.5rem; color: {{ isset($activeRole) && $activeRole->id == $role->id ? '#fff' : 'var(--primary-500, #f97316)' }}; font-size: 0.785rem; font-weight: 500; text-align: center; display: block; width: 100%;">
+                        <span style="margin-top: 0.5rem; color: {{ isset($activeRole) && $activeRole->id == $role->id ? '#fff' : 'var(--primary-500, #4f39f6)' }}; font-size: 0.785rem; font-weight: 500; text-align: center; display: block; width: 100%;">
                             {{ Str::of($role->name)->replace('_', ' ')->title() }}
                         </span>
                     </x-filament::button>
